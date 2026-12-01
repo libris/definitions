@@ -25,6 +25,18 @@ swepub:PublicationStatus a :EnumerationClass ;
     rdfs:subClassOf :Note ; #TODO Status?;
     :category :pending .
 
+swepub:funder a owl:ObjectProperty ;
+    rdfs:label "Funder"@en, "Finansiär"@sv ;
+    rdfs:comment "Agent som bidrar med ekonomiskt stöd till produktionen av en resurs. "@sv;
+    :category :searchfilter ;
+    rdfs:domain :Resource ;
+    rdfs:range :Agent ;
+    # bibo:funder is landing in BIBO Scholarly Resources Application Profile (SRAP)
+    # See https://github.com/dcmi/dc-srap/issues/77
+    # See https://dcmi.github.io/dc-srap/srap-profile
+    # owl:equivalentProperty bibo:funder ;
+    :category :pending .
+
 swepub:contentType a owl:ObjectProperty ;
     rdfs:label "Innehållsmärkning"@en, "Content labeling"@sv ;
     rdfs:comment "Nivå av sakkunniggranskning och målgrupp för enstaka output."@sv;
