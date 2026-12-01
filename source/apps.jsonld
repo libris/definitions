@@ -382,7 +382,9 @@
       "titleByLang":  {"sv": "Swepub sök", "en": "Swepub Search"},
       "statistics": {
         "sliceList": [
-          { "dimensionChain": ["workCategory"], "itemLimit": 30 },
+          { "dimensionChain": ["findCategory"], "itemLimit": 20,
+            "slice": { "dimensionChain": ["identifyCategory"], "itemLimit": 50 }
+          },
           { "dimensionChain": ["classification"], "itemLimit": 100 },
           { "dimensionChain": ["language"], "itemLimit": 100, "connective": "OR" },
           { "dimensionChain": ["yearPublished"], "itemLimit": 500, "range": true },
