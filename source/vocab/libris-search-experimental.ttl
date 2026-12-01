@@ -8,6 +8,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix ls: <https://id.kb.se/ns/librissearch/> .
 @prefix marc: <https://id.kb.se/marc/> .
+@prefix swepub: <https://id.kb.se/term/swepub/> .
 
 # z39.50 attribute list
 # https://www.loc.gov/standards/z3950/agency/defns/bib1.html
@@ -893,6 +894,61 @@ ls:filters a :PartialCollectionView ;
                        :intendedAudience
                        ls:bibliography
                        :note
+                      )
+           ]
+   ) .
+
+ls:swepubFilters a :PartialCollectionView ;
+   :items (
+            [
+                a :PartialCollectionView ;
+                rdfs:label "" ;
+                :items (
+                        ls:contributor
+                        ls:title
+                        :language
+                        ls:workCategory
+                        :keyword
+                        ls:publisher
+                        ls:yearPublished
+                        swepub:funder
+                        swepub:contentType
+                        :seriesMembership
+                        :classification
+                     )
+           ]
+           [
+               a :PartialCollectionView ;
+               rdfs:label "Identifikatorer"@sv, "Identifiers"@en ;
+               :items (
+                        ls:identifier
+                        ls:isbn
+                        ls:issn
+                        ls:ismn
+                        ls:isxn
+                        ls:lccn
+                        ls:controlNumber
+                      )
+           ]
+           [
+               a :PartialCollectionView ;
+               rdfs:label "Tidsstämplar för katalogposter"@sv, "Timestamps for catalog records"@en ;
+               ls:filterGroupDescription """Anges på någon av formerna:
+                                            åååå
+                                            åååå-mm
+                                            åååå-mm-dd
+                                            ååååmm
+                                            ååååmmdd"""@sv,
+                                         """Specify in one of the following formats:
+                                            yyyy
+                                            yyyy-MM
+                                            yyyy-MM-dd
+                                            yyyyMM
+                                            yyyyMMdd"""@en
+                    ;
+               :items (
+                       ls:instanceRecordCreated
+                       ls:instanceRecordModified
                       )
            ]
    ) .
