@@ -8,6 +8,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix ls: <https://id.kb.se/ns/librissearch/> .
 @prefix marc: <https://id.kb.se/marc/> .
+@prefix swepub: <https://id.kb.se/term/swepub/> .
 
 # z39.50 attribute list
 # https://www.loc.gov/standards/z3950/agency/defns/bib1.html
@@ -29,6 +30,8 @@
 :tableOfContents :category :searchfilter ; # See ./details.ttl for full definition of :tableOfContents
     ls:filterDescription "Används för att söka efter till exempel titlar och kapitelförfattare i antologier och samlingsverk, med mera"@sv,
                          "Used to search for, for example, titles and chapter authors in anthologies and collected works, among other things."@en.
+
+:keyword :category :searchfilter . # See ./details.ttl for full definition of :keyword
 
 :subject rdfs:subPropertyOf ls:subject . # See ./relations.ttl for full definition of :subject
 
@@ -76,6 +79,9 @@ ls:preferLike a skos:Collection ;
     :code "preferLike" .
 
 ls:coercing a skos:Collection ;
+    :category :pending .
+
+ls:sortKey a skos:Collection ;
     :category :pending .
 
 # TODO? Could be ls:MergedProperty rdfs:subClassOf owl:ObjectProperty
@@ -160,7 +166,7 @@ ls:bibliography a owl:ObjectProperty ;
 
 ls:encodingLevel a owl:ObjectProperty;
     :category :shorthand, :pending ;
-    rdfs:label "Encoding level"@en, "Beskrivningsnivå"@sv ;
+    rdfs:label "encoding level"@en, "beskrivningsnivå"@sv ;
     rdfs:domain :Instance ;
     rdfs:range marc:EncLevelType ;
     owl:propertyChainAxiom ( [ rdfs:subPropertyOf :meta ; rdfs:domain :Instance ] :encodingLevel ) .
@@ -205,7 +211,7 @@ ls:title a owl:ObjectProperty ;
 
 ls:contributor a owl:ObjectProperty ;
     :category :searchfilter, :shorthand, ls:composite, :impliedByObject, ls:preferLike, :pending ;
-    rdfs:label "Author/Contributor"@en, "Författare/upphov"@sv ;
+    rdfs:label "author/contributor"@en, "författare/upphov"@sv ;
     ls:filterDescription "Författare och andra upphovspersoner som till exempel illustratörer, översättare, redaktörer med flera. Inkluderar personer, institutioner, organisationer och grupper."@sv,
                          "Authors and other creators, such as illustrators, translators, editors, and others. Includes individuals, institutions, organizations, and groups."@en ;
     skos:notation "dc.author"^^ls:QueryCode,
@@ -554,7 +560,7 @@ ls:lccn a owl:DatatypeProperty ;
 
 ls:year a owl:DatatypeProperty ;
     :category ls:merged, :pending ;
-    ls:merges :year, :startYear .
+    ls:merges :year, :startYear, :date .
 
 ls:publicationStartYear a owl:DatatypeProperty ;
     :category :searchfilter, :shorthand, :pending ;
@@ -573,7 +579,7 @@ ls:publicationEndYear a owl:DatatypeProperty ;
     owl:propertyChainAxiom ( :publication :endYear ) .
 
 ls:yearPublished a owl:DatatypeProperty ;
-    :category :searchfilter, :shorthand, :pending ;
+    :category :searchfilter, :shorthand, :pending, ls:sortKey ;
     rdfs:label "utgivningsår"@sv, "year of publication"@en ;
     rdfs:domain :Instance ;
     skos:notation "ÅR"^^ls:QueryCode,
@@ -754,6 +760,13 @@ ls:itemSubject a owl:ObjectProperty ;
      sdo:rangeIncludes :BibliographicAgent, :Subject, :Work ;
      owl:propertyChainAxiom ( :hasItem ls:subject ) .
 
+ls:derivedFromPublisher a owl:ObjectProperty ;
+     :category :searchfilter, :shorthand, :pending ;
+     rdfs:label "Metadatakälla"@sv, "Metadata source"@en ;
+     ls:filterDescription "."@sv, "..."@en ;
+     rdfs:domain :Instance ;
+     sdo:rangeIncludes :Organization ;
+     owl:propertyChainAxiom ( :meta :derivedFrom :publisher ) .
 
 ## Display
 
@@ -882,5 +895,78 @@ ls:filters a :PartialCollectionView ;
                        ls:bibliography
                        :note
                       )
+           ]
+   ) .
+
+ls:swepubFilters a :PartialCollectionView ;
+   :items (
+            [
+                a :PartialCollectionView ;
+                rdfs:label "" ;
+                :items (
+                        ls:contributor
+                        ls:title
+                        :language
+                        ls:workCategory
+                        :keyword
+                        ls:publisher
+                        ls:yearPublished
+                        swepub:funder
+                        swepub:contentType
+                        :seriesMembership
+                        :classification
+                     )
+           ]
+           [
+               a :PartialCollectionView ;
+               rdfs:label "Identifikatorer"@sv, "Identifiers"@en ;
+               :items (
+                        ls:identifier
+                        ls:isbn
+                        ls:issn
+                        ls:ismn
+                        ls:isxn
+                        ls:lccn
+                        ls:controlNumber
+                      )
+           ]
+           [
+               a :PartialCollectionView ;
+               rdfs:label "Tidsstämplar för katalogposter"@sv, "Timestamps for catalog records"@en ;
+               ls:filterGroupDescription """Anges på någon av formerna:
+                                            åååå
+                                            åååå-mm
+                                            åååå-mm-dd
+                                            ååååmm
+                                            ååååmmdd"""@sv,
+                                         """Specify in one of the following formats:
+                                            yyyy
+                                            yyyy-MM
+                                            yyyy-MM-dd
+                                            yyyyMM
+                                            yyyyMMdd"""@en
+                    ;
+               :items (
+                       ls:instanceRecordCreated
+                       ls:instanceRecordModified
+                      )
+           ]
+   ) .
+
+ls:uppsokFilters a :PartialCollectionView ;
+   :items (
+            [
+                a :PartialCollectionView ;
+                rdfs:label "" ;
+                :items (
+                        ls:contributor
+                        ls:title
+                        :language
+                        :keyword
+                        ls:yearPublished
+                        ls:publisher
+                        ls:workCategory
+                        :classification
+                     )
            ]
    ) .
