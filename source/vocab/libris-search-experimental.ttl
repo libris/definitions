@@ -188,7 +188,8 @@ ls:identifier a owl:DatatypeProperty ; # ls:controlNumber + ls:instanceIdentifie
         "z3950.1104"^^ls:QueryCode,
         "LINKISXN"^^ls:QueryCode,
         "NUMM"^^ls:QueryCode ;
-    owl:propertyChainAxiom ( :identifiedBy :value ) .
+    owl:propertyChainAxiom ( :identifiedBy :value ),
+                           ( :meta :derivedFrom :identifiedBy :value ) .
 
 ls:title a owl:ObjectProperty ;
     :category :searchfilter, ls:composite, :pending ;
