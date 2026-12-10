@@ -764,13 +764,12 @@ ls:itemSubject a owl:ObjectProperty ;
 ## Other
 
 ls:derivedFromPublisher a owl:ObjectProperty ;
-     :category :searchfilter, :shorthand, :pending ;
-     rdfs:label "Metadatakälla"@sv, "Metadata source"@en ;
+     :category :searchfilter, :impliedByObject, :shorthand, :pending ;
+     rdfs:label "Organisation (källa)"@sv, "Organization (källa)"@en ;
      ls:filterDescription "."@sv, "..."@en ;
      rdfs:domain :Instance ;
      sdo:rangeIncludes :Organization ;
      owl:propertyChainAxiom ( :meta :derivedFrom :publisher ) .
-
 
 swepub:funder # See swepub/vocab.ttl for full definition
     ls:filterDescription "Finansiär bakom de projekt som det publicerade forskningsresultatet baserats på. Till exempel VINNOVA, Vetenskapsrådet."@sv .
