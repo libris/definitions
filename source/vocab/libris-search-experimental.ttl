@@ -760,6 +760,8 @@ ls:itemSubject a owl:ObjectProperty ;
      sdo:rangeIncludes :BibliographicAgent, :Subject, :Work ;
      owl:propertyChainAxiom ( :hasItem ls:subject ) .
 
+## Other
+
 ls:derivedFromPublisher a owl:ObjectProperty ;
      :category :searchfilter, :shorthand, :pending ;
      rdfs:label "Metadatakälla"@sv, "Metadata source"@en ;
@@ -767,6 +769,10 @@ ls:derivedFromPublisher a owl:ObjectProperty ;
      rdfs:domain :Instance ;
      sdo:rangeIncludes :Organization ;
      owl:propertyChainAxiom ( :meta :derivedFrom :publisher ) .
+
+
+swepub:funder # See swepub/vocab.ttl for full definition
+    ls:filterDescription "Finansiär bakom de projekt som det publicerade forskningsresultatet baserats på. Till exempel VINNOVA, Vetenskapsrådet."@sv .
 
 ## Display
 
