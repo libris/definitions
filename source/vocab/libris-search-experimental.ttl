@@ -36,7 +36,7 @@
 :subject rdfs:subPropertyOf ls:subject . # See ./relations.ttl for full definition of :subject
 
 :classification # See ./concepts.ttl for full definition of :classification
-    :category :searchfilter ;
+    :category :searchfilter, :impliedByObject ;
     ls:filterDescription "Klassifikationskod enligt ett klassifikationssystem som till exempel SAB, DDK eller UDK"@sv,
                          "Classification code according to a classification system such as SAB, DDC, or UDC"@en ;
     skos:notation "z3950.1040"^^ls:QueryCode .
@@ -188,7 +188,8 @@ ls:identifier a owl:DatatypeProperty ; # ls:controlNumber + ls:instanceIdentifie
         "z3950.1104"^^ls:QueryCode,
         "LINKISXN"^^ls:QueryCode,
         "NUMM"^^ls:QueryCode ;
-    owl:propertyChainAxiom ( :identifiedBy :value ) .
+    owl:propertyChainAxiom ( :identifiedBy :value ),
+                           ( :meta :derivedFrom :identifiedBy :value ) .
 
 ls:title a owl:ObjectProperty ;
     :category :searchfilter, ls:composite, :pending ;
@@ -760,13 +761,23 @@ ls:itemSubject a owl:ObjectProperty ;
      sdo:rangeIncludes :BibliographicAgent, :Subject, :Work ;
      owl:propertyChainAxiom ( :hasItem ls:subject ) .
 
+## Other
+
 ls:derivedFromPublisher a owl:ObjectProperty ;
-     :category :searchfilter, :shorthand, :pending ;
-     rdfs:label "Metadatakälla"@sv, "Metadata source"@en ;
+     :category :searchfilter, :impliedByObject, :shorthand, :pending ;
+     rdfs:label "Organisation (källa)"@sv, "Organization (source)"@en ;
      ls:filterDescription "."@sv, "..."@en ;
      rdfs:domain :Instance ;
      sdo:rangeIncludes :Organization ;
      owl:propertyChainAxiom ( :meta :derivedFrom :publisher ) .
+
+swepub:funder # See swepub/vocab.ttl for full definition
+    ls:filterDescription "Finansiär bakom de projekt som det publicerade forskningsresultatet baserats på. Till exempel VINNOVA, Vetenskapsrådet."@sv,
+                         "Funder of the projects on which the published research output is based. For example, VINNOVA, Vetenskapsrådet."@en .
+
+swepub:contentType # See swepub/vocab.ttl for full definition
+    ls:filterDescription "Beskriver verkets innehållsgranskning och målgrupp med termer från fördefinierade listor för Swepub. Till exempel Sakkunniggranskat, Övrigt vetenskapligt/konstnärligt, Övrigt (populärvetenskap, debatt)."@sv,
+                         "Describes the work's level of review and target audience using terms from predefined lists for Swepub. For example, Peer-reviewed, Other academic, Popular scientific."@en .
 
 ## Display
 
@@ -911,24 +922,12 @@ ls:swepubFilters a :PartialCollectionView ;
                         :keyword
                         ls:publisher
                         ls:yearPublished
+                        ls:identifier
                         swepub:funder
                         swepub:contentType
-                        :seriesMembership
                         :classification
+                        ls:derivedFromPublisher
                      )
-           ]
-           [
-               a :PartialCollectionView ;
-               rdfs:label "Identifikatorer"@sv, "Identifiers"@en ;
-               :items (
-                        ls:identifier
-                        ls:isbn
-                        ls:issn
-                        ls:ismn
-                        ls:isxn
-                        ls:lccn
-                        ls:controlNumber
-                      )
            ]
            [
                a :PartialCollectionView ;
