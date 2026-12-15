@@ -652,16 +652,6 @@ ls:itemHeldByOrg a owl:ObjectProperty ;
     ls:indexKey "@reverse.itemOf.heldBy.isPartOf" ; # FIXME: Implement support for ls:coercing + :shorthand in XL
     owl:propertyChainAxiom ( :hasItem :heldBy :isPartOf ) .
 
-# Bibliographies (e.g. KVIN) can also hold items. Intentionally not added to the range of ls:library,
-# to keep them out of library filter suggestions.
-ls:itemHeldByBibliography a owl:ObjectProperty ;
-    :category :pending, ls:coercing ;
-    rdfs:subPropertyOf ls:library ;
-    rdfs:label "bibliotek (bibliografi)"@sv, "library (bibliography)"@en ;
-    rdfs:range :Bibliography ;
-    ls:indexKey "@reverse.itemOf.heldBy" ; # FIXME: Implement support for ls:coercing + :shorthand in XL
-    owl:propertyChainAxiom ( :hasItem :heldBy ) .
-
 ls:itemInformation a owl:DatatypeProperty ;
       :category :searchfilter, ls:composite, :pending ;
       rdfs:label "bestånd"@sv, "item"@en ;
