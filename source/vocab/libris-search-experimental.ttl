@@ -236,8 +236,11 @@ ls:contributor a owl:ObjectProperty ;
     sdo:domainIncludes :Creation ;
     sdo:rangeIncludes :BibliographicAgent ;
     owl:propertyChainAxiom ( :contribution :agent ),
+        ( :contribution :agent :hasVariant ),
         ( [ rdfs:subPropertyOf :hasPart ; rdfs:domain :Work ] :contribution :agent ),
-        ( [ rdfs:subPropertyOf :relationship ; rdfs:domain :Work ] :entity :contribution :agent ) .
+        ( [ rdfs:subPropertyOf :hasPart ; rdfs:domain :Work ] :contribution :agent :hasVariant ),
+        ( [ rdfs:subPropertyOf :relationship ; rdfs:domain :Work ] :entity :contribution :agent ) ,
+        ( [ rdfs:subPropertyOf :relationship ; rdfs:domain :Work ] :entity :contribution :agent :hasVariant ) .
 
 ls:authorContribution a owl:ObjectProperty ;
     :category :pending ;
