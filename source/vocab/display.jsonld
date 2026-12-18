@@ -669,7 +669,7 @@
           "@type": "fresnel:Lens",
           "@id": "Record-cards",
           "classLensDomain": "Record",
-          "showProperties": [ "controlNumber", "inDataset", "created", "modified", "identifiedBy", "bibliography", "encodingLevel", "hasChangeNote", "technicalNote", "recordStatus", "descriptionCreator", "descriptionUpgrader", "descriptionLastModifier", "descriptionConventions", "cataloguersNote",  "generationDate", "generationProcess", "sourceConsulted", "derivedFrom" ]
+          "showProperties": [ "controlNumber", "inDataset", "created", "modified", "identifiedBy", "bibliography", "encodingLevel", "hasChangeNote", "technicalNote", "recordStatus", "descriptionCreator", "descriptionUpgrader", "descriptionLastModifier", "descriptionConventions", "cataloguersNote",  "generationDate", "generationProcess", "sourceConsulted" ]
         },
         "Role": {
           "@type": "fresnel:Lens",
@@ -1930,6 +1930,10 @@
                 {
                   "@type": "fresnel:fslselector",
                   "@value": "meta/*/identifiedBy/LibrisIIINumber/value"
+                },
+                {
+                  "@type": "fresnel:fslselector",
+                  "@value": "meta/*/derivedFrom/*/identifiedBy/*/value"
                 }
               ],
               "fresnel:use": "librissearch:instanceIdentifier"

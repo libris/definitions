@@ -189,8 +189,7 @@ ls:identifier a owl:DatatypeProperty ; # ls:controlNumber + ls:instanceIdentifie
         "z3950.1104"^^ls:QueryCode,
         "LINKISXN"^^ls:QueryCode,
         "NUMM"^^ls:QueryCode ;
-    owl:propertyChainAxiom ( :identifiedBy :value ),
-                           ( :meta :derivedFrom :identifiedBy :value ) .
+    owl:propertyChainAxiom ( :identifiedBy :value ) .
 
 ls:title a owl:ObjectProperty ;
     :category :searchfilter, ls:composite, :pending ;
@@ -478,7 +477,8 @@ ls:instanceIdentifier a owl:DatatypeProperty ;
     ls:merges [ owl:propertyChainAxiom ( :indirectlyIdentifiedBy :value ) ],
         [ owl:propertyChainAxiom ( :identifiedBy marc:incorrectIssn ) ],
         [ owl:propertyChainAxiom ( :identifiedBy marc:canceledIssn ) ],
-        [ owl:propertyChainAxiom ( :meta [ rdfs:subPropertyOf :identifiedBy ; rdfs:range :LibrisIIINumber ] :value ) ] .
+        [ owl:propertyChainAxiom ( :meta [ rdfs:subPropertyOf :identifiedBy ; rdfs:range :LibrisIIINumber ] :value ) ],
+        [ owl:propertyChainAxiom ( :meta :derivedFrom :identifiedBy :value ) ] .
 
 ls:instanceType a owl:ObjectProperty ;
     :category :impliedByObject, :pending ;
