@@ -24,6 +24,14 @@
 @prefix marc: <https://id.kb.se/marc/> .
 @prefix bibdb: <https://id.kb.se/ns/bibdb/> .
 
+:preparatoryFor a owl:ObjectProperty ;
+    rdfs:label "förarbete till"@sv, "preparatory for"@en ;
+    rdfs:domain :Work ;
+    rdfs:range :Work ;
+    rdfs:subPropertyOf :relatedTo ;
+    rdfs:comment "Resurs som den beskrivna resursen är ett förarbete till" .
+    # NOTE: based on VRA Core 4.0 preparatoryFor https://www.loc.gov/standards/vracore/
+
 :license a owl:ObjectProperty;
     rdfs:label "licens"@sv, "license"@en ;
     owl:equivalentProperty dc:license, xhv:license .
