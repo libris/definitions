@@ -487,7 +487,12 @@
           "@id": "Classification-chips",
           "@type": "fresnel:Lens",
           "classLensDomain": "Classification",
-          "showProperties": [ "code", "inScheme", "prefLabel", "edition" ]
+          "showProperties": [
+            "code",
+            "inScheme",
+            {"alternateProperties": ["searchLabel", "prefLabel", "termComponentList", "label"]},
+            "edition"
+          ]
         },
         "Subdivision": {
           "@id": "Subdivision-chips",
@@ -1170,7 +1175,7 @@
         },
         "Classification": {
           "fresnel:extends": {"@id": "Classification-chips"},
-          "showProperties": [ "fresnel:super", "inCollection" ]
+          "showProperties": [ "fresnel:super", "inCollection", "broader", {"inverseOf": "broader"} ]
         },
         "ClassificationDdc": {
           "@id": "ClassificationDdc-cards",
